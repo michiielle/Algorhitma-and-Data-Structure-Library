@@ -132,6 +132,30 @@ jar cf out/algodat.jar -C out .
 java -cp out/algodat.jar algodat.demo.AllDemos
 ```
 
+<details>
+<summary><b>Sample Output (<code>AllDemos</code> Summary)</b></summary>
+
+```text
+########################################
+#   ALGODAT JAVA 17+ FULL DEMO SUITE   #
+########################################
+
+- LinkedListDemo : Singly, CircularSingly (isValidCircular=true), Doubly (O(n/2)), CircularDoubly (isValidCircular=true), DummyLinkedList — OK
+- SortingDemo    : Bubble, Selection, Insertion, Merge, Quick (all 7 datasets + circular invariant), ShellSort & HeapSort — OK
+- StackDemo      : ArrayStack (overflow guard OK), LinkedStack, InfixToPostfix (eval=-9, slide=7, 2^3^2=512) — OK
+- QueueDemo      : CircularArrayQueue (overflow guard OK), LinkedQueue, DoublyLinkedQueue, PriorityQueue, PalindromeChecker — OK
+- TreeDemo       : BinaryTree (4 traversals), BinarySearchTree (leaf/1-child/2-child delete), Min/Max HeapTree (buildHeap) — OK
+- GraphDemo      : 4-mode addEdge guards, CycleDetection (DAG/cycle/self-loop/parallel), Kruskal == Prim == 20, Dijkstra + guards — OK
+
+########################################
+#   ALL DEMOS COMPLETED SUCCESSFULLY   #
+########################################
+```
+
+Full per-module console outputs are embedded in each module's documentation tab (`docs/*.md`).
+
+</details>
+
 ---
 
 Prev: [ Report ](docs/TECHNICAL_REPORT.md) | [ Home ](README.md) | Next: [ LinkedList ](docs/LINKED_LIST.md)

@@ -76,6 +76,76 @@ System.out.println("0 -> 3 dist: " + res.getDistance(3) + ", path: " + res.getPa
 java -cp out algodat.demo.GraphDemo
 ```
 
+### Sample Output
+
+```text
+========================================
+DEMO: GRAPH MODULE
+========================================
+
+--- 1. Undirected Weighted Graph (A-F) ---
+=== Adjacency List (Undirected, Weighted) ===
+A   -> B(5) -> C(4)
+B   -> A(5) -> C(3) -> D(6) -> E(7)
+C   -> A(4) -> B(3) -> D(8) -> E(9)
+D   -> B(6) -> C(8) -> E(4) -> F(3)
+E   -> B(7) -> C(9) -> D(4) -> F(5)
+F   -> D(3) -> E(5)
+
+=== Adjacency Matrix ===
+    A    B    C    D    E    F
+    ------------------------------
+A|  0    5    4    INF  INF  INF
+B|  5    0    3    6    7    INF
+C|  4    3    0    8    9    INF
+D|  INF  6    8    0    4    3
+E|  INF  7    9    4    0    5
+F|  INF  INF  INF  3    5    0
+
+BFS (A): A B C D E F
+DFS (A): A B C D E F
+hasCycle=true
+
+=== Kruskal MST ===
+  B - C (weight 3)
+  D - F (weight 3)
+  A - C (weight 4)
+  D - E (weight 4)
+  B - D (weight 6)
+Total MST weight: 20 (5 edges)
+=== Prim MST (start: A) ===
+  A - C (weight 4)
+  C - B (weight 3)
+  B - D (weight 6)
+  D - F (weight 3)
+  D - E (weight 4)
+Total MST weight: 20 (5 edges)
+Verification OK: Kruskal weight == Prim weight == 20
+
+=== Dijkstra Shortest Paths (source: A) ===
+  A -> A : dist = 0, path = A
+  A -> B : dist = 5, path = A -> B
+  A -> C : dist = 4, path = A -> C
+  A -> D : dist = 11, path = A -> B -> D
+  A -> E : dist = 12, path = A -> B -> E
+  A -> F : dist = 14, path = A -> B -> D -> F
+
+--- 2. Strict addEdge Overload Validation ---
+Unweighted guard OK: Unweighted graph requires addEdge(src, dest) without weight.
+Weighted guard OK  : Weighted graph requires addEdge(src, dest, weight).
+
+--- 3. CycleDetection Cases ---
+Directed DAG hasCycle              : false
+Directed cycle (0->1->2->0)        : true
+Undirected path (no cycle)         : false
+Undirected self-loop               : true
+Undirected parallel edges          : true
+
+--- 4. Dijkstra Negative-Weight & Unreachable Guards ---
+Negative-weight guard OK: Dijkstra does not support negative edge weights: (1 -> 2, w=-5)
+Unreachable vertex 3 path empty? true
+```
+
 ---
 
 Prev: [ Tree ](TREE.md) | [ Home ](../README.md) | Next: [ Report ](TECHNICAL_REPORT.md)

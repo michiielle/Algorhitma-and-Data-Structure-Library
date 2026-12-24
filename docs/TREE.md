@@ -68,6 +68,51 @@ System.out.println(minHeap.extractRoot()); // 5
 java -cp out algodat.demo.TreeDemo
 ```
 
+### Sample Output
+
+```text
+========================================
+DEMO: TREE MODULE
+========================================
+
+--- 1. BinaryTree (Level-Order Insert) ---
+nodes=7, height=3, isComplete=true, isFull=true, isStrict=true
+Pre-Order   : 1 2 4 5 3 6 7
+In-Order    : 4 2 5 1 6 3 7
+Post-Order  : 4 5 2 6 7 3 1
+Level-Order : 1 2 3 4 5 6 7
+
+--- 2. BinarySearchTree ---
+Duplicate value 40 ignored.
+nodes=7, height=3, edgeHeight=2, min=20, max=80
+search(60)=true, search(99)=false
+Pre-Order   : 50 30 20 40 70 60 80
+In-Order    : 20 30 40 50 60 70 80
+Post-Order  : 20 40 30 60 80 70 50
+Level-Order : 50 30 70 20 40 60 80
+Delete leaf (20) -> true
+In-Order    : 30 40 50 60 70 80
+Delete 1-child (30) -> true
+In-Order    : 40 50 60 70 80
+Delete 2-child root (50) -> true
+In-Order    : 40 60 70 80
+Level-Order : 60 40 70 80
+Delete missing (999) -> false
+
+--- 3. HeapTree (Min-Heap) ---
+peek=5, size=7
+Pre-Order   : 5 15 40 20 10 30 25
+In-Order    : 40 15 20 5 30 10 25
+Post-Order  : 40 20 15 30 25 10 5
+Level-Order : 5 15 10 40 20 30 25
+Extract order (min): 2 5 10 15 20 25 30 40
+
+--- 4. HeapTree (Max-Heap) ---
+peek=31, size=6, capacity=8
+Level-Order : 31 19 27 3 8 12
+Extract order (max): 31 27 19 12 8 3
+```
+
 ---
 
 Prev: [ Queue ](QUEUE.md) | [ Home ](../README.md) | Next: [ Graph ](GRAPH.md)

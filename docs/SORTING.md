@@ -70,6 +70,69 @@ System.out.println(circular.isValidCircular()); // true
 java -cp out algodat.demo.SortingDemo
 ```
 
+### Sample Output
+
+```text
+========================================
+DEMO: SORTING MODULE
+========================================
+
+--- 1. LinkedList Sorts (SinglyLinkedList) ---
+Random     : [14, 3, 28, 7, 14, 19, 1]
+  Bubble    : [1, 3, 7, 14, 14, 19, 28] (OK)
+  Selection : [1, 3, 7, 14, 14, 19, 28] (OK)
+  Insertion : [1, 3, 7, 14, 14, 19, 28] (OK)
+  Merge     : [1, 3, 7, 14, 14, 19, 28] (OK)
+  Quick     : [1, 3, 7, 14, 14, 19, 28] (OK)
+Descending : [9, 7, 5, 3, 1]
+  Bubble    : [1, 3, 5, 7, 9] (OK)
+  Selection : [1, 3, 5, 7, 9] (OK)
+  Insertion : [1, 3, 5, 7, 9] (OK)
+  Merge     : [1, 3, 5, 7, 9] (OK)
+  Quick     : [1, 3, 5, 7, 9] (OK)
+Ascending  : [2, 4, 6, 8, 10]
+  Bubble    : [2, 4, 6, 8, 10] (OK)
+  Selection : [2, 4, 6, 8, 10] (OK)
+  Insertion : [2, 4, 6, 8, 10] (OK)
+  Merge     : [2, 4, 6, 8, 10] (OK)
+  Quick     : [2, 4, 6, 8, 10] (OK)
+Signed     : [-8, 12, -15, 0, -8, 4]
+  Bubble    : [-15, -8, -8, 0, 4, 12] (OK)
+  Selection : [-15, -8, -8, 0, 4, 12] (OK)
+  Insertion : [-15, -8, -8, 0, 4, 12] (OK)
+  Merge     : [-15, -8, -8, 0, 4, 12] (OK)
+  Quick     : [-15, -8, -8, 0, 4, 12] (OK)
+AllSame    : [6, 6, 6, 6]
+  Bubble    : [6, 6, 6, 6] (OK)
+  Selection : [6, 6, 6, 6] (OK)
+  Insertion : [6, 6, 6, 6] (OK)
+  Merge     : [6, 6, 6, 6] (OK)
+  Quick     : [6, 6, 6, 6] (OK)
+Single     : [42]
+  Bubble    : [42] (OK)
+  Selection : [42] (OK)
+  Insertion : [42] (OK)
+  Merge     : [42] (OK)
+  Quick     : [42] (OK)
+Empty      : []
+  Bubble    : [] (OK)
+  Selection : [] (OK)
+  Insertion : [] (OK)
+  Merge     : [] (OK)
+  Quick     : [] (OK)
+
+--- 2. CircularSinglyLinkedList Sort Check ---
+  Bubble    : [5, 10, 10, 20, 25, 35] (circular=true, OK)
+  Selection : [5, 10, 10, 20, 25, 35] (circular=true, OK)
+  Insertion : [5, 10, 10, 20, 25, 35] (circular=true, OK)
+  Merge     : [5, 10, 10, 20, 25, 35] (circular=true, OK)
+  Quick     : [5, 10, 10, 20, 25, 35] (circular=true, OK)
+
+--- 3. Bonus Primitive Array Sorts (Shell & Heap) ---
+  ShellSort : [1, 3, 7, 14, 14, 19, 28] (OK)
+  HeapSort  : [1, 3, 7, 14, 14, 19, 28] (OK)
+```
+
 ---
 
 Prev: [ LinkedList ](LINKED_LIST.md) | [ Home ](../README.md) | Next: [ Stack ](STACK.md)

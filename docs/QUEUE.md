@@ -64,6 +64,41 @@ System.out.println(PalindromeChecker.isPalindrome("kasur rusak")); // true
 java -cp out algodat.demo.QueueDemo
 ```
 
+### Sample Output
+
+```text
+========================================
+DEMO: QUEUE MODULE
+========================================
+
+--- 1. CircularArrayQueue (implements Queue) ---
+peek=10, dequeue=10
+[20, 30, 40, 50, 60] (front=20, rear=60, size=5)
+isFull=true
+Overflow guard OK: Queue overflow: cannot enqueue 70 (capacity=5)
+After clear -> isEmpty=true
+
+--- 2. LinkedQueue (via SinglyLinkedList) ---
+(front) [1 -> 2 -> 3] (rear, size=3)
+dequeue=1
+(front) [2 -> 3] (rear, size=2)
+
+--- 3. DoublyLinkedQueue (via DoublyLinkedList) ---
+(front) [50 <-> 100 <-> 200] (rear, size=3)
+dequeue=50, dequeueRear=200
+(front) [100] (rear, size=1)
+
+--- 4. PriorityQueue (Min-Heap of PriorityNode) ---
+[(400, p=0), (200, p=1), (300, p=2), (100, p=3)] (size=4)
+Drain order: (400, p=0) (200, p=1) (300, p=2) (100, p=3)
+
+--- 5. PalindromeChecker ---
+  katak          -> true
+  kasur rusak    -> true
+  Race Car       -> true
+  algodat        -> false
+```
+
 ---
 
 Prev: [ Stack ](STACK.md) | [ Home ](../README.md) | Next: [ Tree ](TREE.md)

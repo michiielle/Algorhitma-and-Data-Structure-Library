@@ -74,6 +74,55 @@ cdll.printReverse(); // [3 <-> 2 <-> 1 <-> (tail:3)] (reverse, length=3)
 java -cp out algodat.demo.LinkedListDemo
 ```
 
+### Sample Output
+
+```text
+========================================
+DEMO: LINKED LIST MODULE
+========================================
+
+--- 1. SinglyLinkedList ---
+Empty? true, length=0
+Empty removeFirst guard OK: Cannot removeFirst from an empty SinglyLinkedList.
+[5 -> 10 -> 15 -> 20] (length=4, tail=20)
+get(1)=12, search(15)=2
+[20 -> 12 -> 15 -> 5] (length=4, tail=5)
+retrieveHead=20
+removeFirst=20, removeLast=5, remove(1)=15
+[12] (length=1, tail=12)
+
+--- 2. CircularSinglyLinkedList ---
+[0 -> 1 -> 99 -> 2 -> 3 -> (head:0)] (length=5)
+isValidCircular=true
+Cycle 1 : [0 -> 1 -> 99 -> 2 -> 3]
+Cycle 2 : [0 -> 1 -> 99 -> 2 -> 3]
+search(99)=2, get(2)=99
+[1 -> 2 -> (head:1)] (length=2)
+isValidCircular after removals=true
+
+--- 3. DoublyLinkedList (O(n/2) bidirectional) ---
+[5 <-> 10 <-> 20 <-> 30 <-> 35 <-> 40 <-> 50] (length=7)
+[50 <-> 40 <-> 35 <-> 30 <-> 20 <-> 10 <-> 5] (reverse, length=7)
+get(1)=10, get(5)=40
+[5 <-> 10 <-> 20 <-> 30 <-> 45 <-> 50] (length=6)
+Even index : [5, 20, 45]
+Even+Prev  : [5, 20, 10, 45, 30]
+
+--- 4. CircularDoublyLinkedList ---
+[50 <-> 100 <-> 150 <-> 200 <-> 300 <-> (head:50)] (length=5)
+[300 <-> 200 <-> 150 <-> 100 <-> 50 <-> (tail:300)] (reverse, length=5)
+Cycle 1 : [50 <-> 100 <-> 150 <-> 200 <-> 300]
+Cycle 2 : [50 <-> 100 <-> 150 <-> 200 <-> 300]
+isValidCircular=true
+[100 <-> 150 <-> 200 <-> (head:100)] (length=3)
+isValidCircular after removals=true
+
+--- 5. DummyLinkedList (Sentinel) ---
+(dummy) -> [1 -> 2 -> 3] (length=3)
+deleteNext=1
+(dummy) -> [2 -> 3] (length=2)
+```
+
 ---
 
 Prev: [ Home ](../README.md) | [ Home ](../README.md) | Next: [ Sorting ](SORTING.md)
