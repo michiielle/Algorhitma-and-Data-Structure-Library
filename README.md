@@ -2,7 +2,7 @@
 
 ---
 
-# Algodat — Java 17+ Algorithms & Data Structures Library
+# Java 17+ Algorithms & Data Structures Library
 
 ![Java](https://img.shields.io/badge/Java-17%2B-orange)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen)
