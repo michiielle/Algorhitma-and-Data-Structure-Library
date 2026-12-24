@@ -1,0 +1,73 @@
+[ Home ](../README.md) | [ LinkedList ](LINKED_LIST.md) | [ Sorting ](SORTING.md) | [ Stack ](STACK.md) | [ Queue ](QUEUE.md) | **[ Tree ]** | [ Graph ](GRAPH.md) | [ Report ](TECHNICAL_REPORT.md)
+
+---
+
+# Module: `algodat.tree`
+
+Hierarchical tree data structures supporting level-order Binary Trees, Binary Search Trees, and configurable Min/Max Array Heaps.
+
+## Overview
+
+| Class | Representation | Ordering / Structure | Traversals |
+| --- | --- | --- | --- |
+| `TreeNode` | Linked (`data`, `left`, `right`) | Building block for `BinaryTree` & `BinarySearchTree` | — |
+| `BinaryTree` | Linked `TreeNode` | Level-order insertion (stays complete) | Pre, In, Post, Level-Order |
+| `BinarySearchTree` | `extends BinaryTree` | `left < node < right`; duplicates ignored | Pre, In, Post, Level-Order |
+| `HeapTree` | Dynamic `int[]` | Configurable Min-Heap or Max-Heap + O(n) `buildHeap` | Pre, In, Post, Level-Order |
+
+## API Reference
+
+| Class | Method Signature | Description |
+| --- | --- | --- |
+| `TreeNode` | `TreeNode(int data)`, `getData/setData`, `getLeft/setLeft`, `getRight/setRight` | Tree node accessors & mutators |
+| `BinaryTree` | `insert(int value)`, `search(int value)`, `clear()`, `isEmpty()`, `getRoot()` | Level-order insert, BFS search, state |
+| `BinaryTree` | `countNodes()`, `height()`, `edgeHeight()` | Node count, level height (empty=0), edge height (empty=-1) |
+| `BinaryTree` | `isStrictBinary()`, `isFullBinary()`, `isCompleteBinary()` | Structural classification checks |
+| `BinaryTree` | `preOrder()`, `inOrder()`, `postOrder()`, `levelOrder()` | All 4 traversals |
+| `BinarySearchTree` | `insert(int value)`, `search(int value)` | BST-ordered insert & O(h) search |
+| `BinarySearchTree` | `findMin()`, `findMax()` | Extreme value queries (throws if empty) |
+| `BinarySearchTree` | `delete(int value)` | Removes leaf, 1-child, or 2-children (inorder successor); returns `boolean` |
+| `HeapTree` | `HeapTree(boolean isMaxHeap)`, `HeapTree(boolean isMaxHeap, int initialCapacity)` | Create Min-Heap (`false`) or Max-Heap (`true`) |
+| `HeapTree` | `insert(int value)`, `peek()`, `extractRoot()`, `buildHeap(int[] values)` | Dynamic heap ops & Floyd's O(n) heapify |
+| `HeapTree` | `isMaxHeap()`, `isEmpty()`, `size()`, `getCapacity()`, `clear()` | State & capacity queries |
+| `HeapTree` | `preOrder()`, `inOrder()`, `postOrder()`, `levelOrder()` | All 4 index-based traversals |
+
+## Time & Space Complexity
+
+| Operation | `BinaryTree` | `BinarySearchTree` (Avg / Worst) | `HeapTree` |
+| --- | --- | --- | --- |
+| `insert` | O(n) | O(log n) / O(n) | O(log n) amortized |
+| `search` | O(n) | O(log n) / O(n) | — |
+| `findMin` / `findMax` / `peek` | — | O(log n) / O(n) | O(1) root only |
+| `delete` / `extractRoot` | — | O(log n) / O(n) | O(log n) |
+| `buildHeap` | — | — | O(n) |
+| Traversals (all 4) | O(n) | O(n) | O(n) |
+| Space Complexity | O(n) | O(n) | O(n) |
+
+## Usage Example
+
+```java
+import algodat.tree.BinarySearchTree;
+import algodat.tree.HeapTree;
+
+BinarySearchTree bst = new BinarySearchTree();
+for (int v : new int[]{50, 30, 70, 20, 40, 60, 80}) {
+    bst.insert(v);
+}
+bst.delete(50); // replaces root with inorder successor (60)
+bst.inOrder();  // 20 30 40 60 70 80
+
+HeapTree minHeap = new HeapTree(false);
+minHeap.buildHeap(new int[]{40, 15, 30, 5, 20});
+System.out.println(minHeap.extractRoot()); // 5
+```
+
+## Run Demo
+
+```bash
+java -cp out algodat.demo.TreeDemo
+```
+
+---
+
+Prev: [ Queue ](QUEUE.md) | [ Home ](../README.md) | Next: [ Graph ](GRAPH.md)
